@@ -36,14 +36,13 @@ vim.keymap.set("n", "<leader>pu", ":1pu!<CR>")
 -- vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 
 -- Saving the old way
-vim.keymap.set("n", "<C-s>", ":w<CR>")
-vim.keymap.set("i", "<C-s>", "<Esc>:w<CR>a")
-vim.keymap.set("v", "<C-s>", "<Esc>:w<CR>^V")
+vim.keymap.set({ "n", "i" }, "<C-s>", "<Cmd>write<CR>")
+vim.keymap.set("v", "<C-s>", "<Esc><Cmd>write<CR>gv")
 
 -- Quitting
-vim.keymap.set("n", "<C-q>", ":qa<CR>")
-vim.keymap.set("i", "<C-q>", "<Esc>:qa<CR>")
-vim.keymap.set("v", "<C-q>", "<Esc>:qa<CR>")
+vim.keymap.set("n", "<C-q>", "<Cmd>qa<CR>")
+vim.keymap.set("i", "<C-q>", "<Esc><Cmd>qa<CR>")
+vim.keymap.set("v", "<C-q>", "<Esc><Cmd>qa<CR>")
 
 -- New lines
 vim.api.nvim_set_keymap("n", "<Leader>J", "o<Esc>k", { noremap = true, silent = true, desc = "Add new line on bottom" })
