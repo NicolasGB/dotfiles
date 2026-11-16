@@ -1,6 +1,9 @@
 font-size = 10.5
 window-theme = ghostty
 
+# Use Nushell in Ghostty while keeping Bash as the account's login shell.
+command = /usr/bin/nu
+
 
 # Keybingds
 # Config 

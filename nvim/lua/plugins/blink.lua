@@ -15,7 +15,11 @@ return {
       },
     },
     -- build = "cargo build --release",
-    version = "v1.*",
+    build = function()
+      -- build the fuzzy matcher, optionally add a timeout to `pwait(timeout_ms)`
+      -- you can use `gb` in `:Lazy` to rebuild the plugin as needed
+      require("blink.cmp").build():pwait()
+    end,
     config = function()
       -- local ls = require "luasnip"
       require("blink.cmp").setup {

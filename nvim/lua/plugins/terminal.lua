@@ -7,6 +7,7 @@ return {
         size = 15,
         open_mapping = [[<C-t>]],
         direction = "float",
+        shell = "nu",
         on_open = function(term)
           -- Map ESC to exit terminal mode in any toggleterm terminal
           vim.keymap.set("t", "<esc>", [[<C-\><C-n>]], { buffer = term.bufnr })
@@ -79,9 +80,9 @@ return {
         callback = function()
           if not vim.g.bacon_setup then
             -- Add the bacon keymap
-            vim.keymap.set("n", "<C-b>", function()
-              bacon:toggle()
-            end, { desc = "Bacon", noremap = true, silent = true })
+            -- vim.keymap.set("n", "<C-b>", function()
+            --   bacon:toggle()
+            -- end, { desc = "Bacon", noremap = true, silent = true })
 
             -- Toggle it open and close it immediately to start scanning
             bacon:toggle()

@@ -39,8 +39,8 @@ return {
         -- https://github.com/Saghen/blink.pairs/blob/main/lua/blink/pairs/config/mappings.lua#L14
         pairs = {},
         wrap = {
-          ["<A-e>"] = "treesitter",
-          ["<A-S-e>"] = "treesitter_reverse",
+          ["<C-b>"] = "treesitter",
+          ["<C-S-b>"] = "treesitter_reverse",
         },
       },
       highlights = {

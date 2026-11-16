@@ -968,6 +968,7 @@ alias cdi = zi
 # Stack
 alias stack = cd /home/nicolas/dev/work/dev-stack
 alias ds = make -C /home/nicolas/dev/work/dev-stack
+# alias ds = devstack --root /home/nicolas/dev/work/dev-stack
 alias wip = make test-wip
 alias tag = make test-tag
 alias gen = make generate
@@ -1174,7 +1175,7 @@ def aws-ssm-port-forward [--bounce-host: string = "*bounce*", --local-port: int 
 
 
 
-let rex_completer = {|place|
+let cobra_completer = {|place|
     # Nushell 0.116 and later pass a record and keep the words in place.command.
     # Earlier releases pass that word list directly as the first argument. Naming
     # the parameter place matters, since 0.116 warns that any other positional
@@ -1185,13 +1186,19 @@ let rex_completer = {|place|
         $place.command
     }
 
-    if (($spans | is-empty) or $spans.0 != "rex") {
+    if (($spans | is-empty) or $spans.0 not-in [rex devstack ds]) {
         null
     } else {
         # Nushell includes the partial word as the final span, including an empty
         # span after a space. Cobra's completion protocol expects exactly that.
-        let args = ($spans | skip 1)
-        let result = (^rex __complete ...$args | complete)
+        # Nushell normally expands aliases; also support an unexpanded ds span.
+        let command = if $spans.0 == "ds" { "devstack" } else { $spans.0 }
+        let args = if $spans.0 == "ds" {
+            [--root /home/nicolas/dev/work/dev-stack] | append ($spans | skip 1)
+        } else {
+            $spans | skip 1
+        }
+        let result = (run-external $command __complete ...$args | complete)
         let lines = ($result.stdout | lines)
         let directive = ($lines | last | str replace ':' '' | into int)
 
@@ -1215,7 +1222,7 @@ let rex_completer = {|place|
 
 $env.config.completions.external = {
     enable: true
-    completer: $rex_completer
+    completer: $cobra_completer
 }
 
 # $env.config.color_config = (everforest)

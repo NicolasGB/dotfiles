@@ -29,11 +29,11 @@ return {
     end,
   },
   -- Pi
-  {
-    dir = "~/dev/personal/plugins/pi.nvim",
-    lazy = false,
-    opts = { auto_start = true, log_level = "info" },
-  },
+  -- {
+  --   dir = "~/dev/personal/plugins/pi/pi.nvim",
+  --   lazy = false,
+  --   opts = { auto_start = true, log_level = "info" },
+  -- },
   {
     "coder/claudecode.nvim",
     dependencies = { "folke/snacks.nvim" },

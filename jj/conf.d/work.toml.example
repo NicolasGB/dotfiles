@@ -1,0 +1,12 @@
+# Copy to work.toml (gitignored) and replace the placeholders below.
+# Work identity applies only on the specified PC and to repositories under ~/dev/work.
+--when.hostnames = ["your-work-hostname"]
+--when.repositories = ["~/dev/work"]
+
+[user]
+name = "Your Name"
+email = "you@example.com"
+
+[signing]
+# Replace with your SSH public key, never your private key.
+key = "ssh-ed25519 YOUR_PUBLIC_KEY_HERE"
