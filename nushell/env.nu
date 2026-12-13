@@ -109,12 +109,13 @@ let bob_nvim = ($bob_bin | path join 'nvim')
 if ($bob_nvim | path exists) {
     $env.EDITOR = $bob_nvim
     $env.VISUAL = $bob_nvim
-    $env.JJ_EDITOR = $bob_nvim
 } else {
     $env.EDITOR = "nvim"
     $env.VISUAL = "nvim"
-    $env.JJ_EDITOR = "nvim"
 }
+# jj splits a string editor on whitespace, so the bob path ("Application Support")
+# breaks it. Resolve through PATH instead, where bob's nvim-bin already comes first.
+$env.JJ_EDITOR = "nvim"
 
 $env.TERMINAL = "/usr/bin/ghostty"
 $env.DFT_BACKGROUND = "light"

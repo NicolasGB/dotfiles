@@ -103,7 +103,7 @@ fetch-pr = ["util", "exec", "--", "bash", "-c", '''
 [ui]
 default-command = "log"
 # default-command = ["log", "-T", "separate(\" \", label(\"commit_id\", change_id.shortest(8)), if(empty, label(\"empty\", \"(empty)\"), \"\"), bookmarks.join(\" \"), tags.join(\" \"), if(conflict, label(\"conflict\", \"(conflict)\"), \"\"), label(\"description\", description.first_line()))"]
-diff-editor = ["nvim", "-c", "DiffEditor $left $right $output"]
+diff-editor = ["nvim", "-c", "HunkDiffEditor $left $right $output"]
 
 pager = "cat"
 # diff-formatter = ":git"

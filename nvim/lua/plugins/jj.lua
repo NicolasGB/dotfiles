@@ -125,7 +125,7 @@ return {
   },
   {
     "julienvincent/hunk.nvim",
-    cmd = { "DiffEditor" },
+    cmd = { "HunkDiffEditor" },
     config = function()
       require("hunk").setup()
     end,
