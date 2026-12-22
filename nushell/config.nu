@@ -228,7 +228,7 @@ $env.config = {
 
               fish --command $"complete '--do-complete=($expanded_tokens | str join ' ')'"
               | $"value(char tab)description(char newline)" + $in
-              | from tsv --flexible --no-infer
+              | from tsv --flexible
             }
         }
         use_ls_colors: true # set this to true to enable file/path/directory completions using LS_COLORS
@@ -1226,3 +1226,7 @@ $env.config.completions.external = {
 }
 
 # $env.config.color_config = (everforest)
+
+# Fonctions macOS uniquement (rift-upgrade, ...)
+const macos_config = if $nu.os-info.name == "macos" { "macos.nu" } else { null }
+source $macos_config
