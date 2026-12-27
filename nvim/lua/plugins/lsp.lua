@@ -63,7 +63,8 @@ return {
       require("mason").setup {}
       require("mason-lspconfig").setup {
         ensure_installed = { "gopls", "lua_ls", "yamlls", "jsonls", "typos_lsp", "ts_ls" },
-        automatic_enable = true,
+        -- rust-glancer is started by rustaceanvim, enabling it here would attach a second client
+        automatic_enable = { exclude = { "rust_glancer" } },
       }
 
       -- Setup lua

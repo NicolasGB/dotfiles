@@ -27,6 +27,7 @@ return {
           "typos_lsp",
           "stylua",
           "prettier",
+          "rust-glancer",
         },
         auto_update = true,
       }

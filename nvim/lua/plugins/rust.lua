@@ -1,3 +1,42 @@
+-- Which server rustaceanvim drives. Defaults to rust-glancer, to compare with rust-analyzer:
+--   RUST_LSP=rust-analyzer nvim
+local use_glancer = vim.env.RUST_LSP ~= "rust-analyzer"
+
+-- rust-glancer only reads `initializationOptions`. rustaceanvim fills those from the
+-- "rust-analyzer" settings key, so these go under that key even though the schema is glancer's.
+-- https://rust-glancer.github.io/docs/usage/CONFIGURE.html
+local glancer_settings = {
+  cargo = { allFeatures = true },
+  -- Cargo diagnostics are off by default
+  diagnostics = {
+    onStartup = true,
+    onSave = true,
+    command = "clippy",
+  },
+}
+
+local rust_analyzer_settings = {
+  cargo = { features = "all" },
+  assist = {
+    importEnforceGranularity = true,
+    importPrefix = "crate",
+  },
+  checkOnSave = {
+    enable = true,
+    command = "clippy",
+    features = "all",
+  },
+  inlayHints = {
+    lifetimeElisionHints = {
+      enable = true,
+      useParameterNames = true,
+    },
+  },
+  procMacro = {
+    enable = true,
+  },
+}
+
 return {
   {
     "mrcjkb/rustaceanvim",
@@ -25,34 +64,18 @@ return {
               { desc = "Rust hover actions", silent = true, buffer = b }
             )
 
-            vim.keymap.set("n", "<leader>ll", "<cmd>RustLsp flyCheck<CR>", { desc = "Rust fly check", buffer = b })
+            -- rust-glancer has no flyCheck request, it runs clippy on save
+            local fly_check = use_glancer and "<cmd>write<CR>" or "<cmd>RustLsp flyCheck<CR>"
+            vim.keymap.set("n", "<leader>ll", fly_check, { desc = "Rust fly check", buffer = b })
           end,
           default_settings = {
-            ["rust-analyzer"] = {
-              cargo = { features = "all" },
-              assist = {
-                importEnforceGranularity = true,
-                importPrefix = "crate",
-              },
-              checkOnSave = {
-                enable = true,
-                command = "clippy",
-                features = "all",
-              },
-              inlayHints = {
-                lifetimeElisionHints = {
-                  enable = true,
-                  useParameterNames = true,
-                },
-              },
-              procMacro = {
-                enable = true,
-              },
-            },
+            ["rust-analyzer"] = use_glancer and glancer_settings or rust_analyzer_settings,
           },
+          -- .vscode/settings.json holds rust-analyzer options, which don't fit glancer's schema
+          load_vscode_settings = not use_glancer,
+          -- nil keeps rustaceanvim's own rust-analyzer lookup
+          cmd = use_glancer and { "rust-glancer", "lsp" } or nil,
           -- standalone = true,
-          -- cmd = { "rustup", "run", "stable", "rust-analyzer" },
-          -- cmd = { "/usr/bin/rust-analyzer" },
         },
         -- DAP configuration
         dap = {},

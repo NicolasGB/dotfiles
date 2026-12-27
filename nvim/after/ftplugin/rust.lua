@@ -17,8 +17,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
-vim.keymap.set("n", "<leader>ll", "<cmd>RustLsp flyCheck<CR>", { desc = "Rust fly check", buffer = true })
-
 vim.keymap.set("ia", "rsx", "rsx! {}<Left>", { desc = "rsx macro abbreviation", buffer = true })
 vim.keymap.set("ia", "cls", "||<Left>", { desc = "closure abbreviation", buffer = true })
 vim.keymap.set("ia", "mcr", "#[]<Left>", { desc = "macro abbreviation", buffer = true })
