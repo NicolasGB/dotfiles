@@ -15,6 +15,10 @@ return {
           hl["@comment"] = { fg = "#F5A044", italic = true }
           hl["@comment.documentation"] = { link = "Comment" }
           hl["@comment.jjdescription"] = { link = "Comment" }
+          -- Text inside `---` annotations, highlighted by the injected luadoc parser.
+          hl["@comment.luadoc"] = { link = "Comment" }
+          -- lua_ls marks every comment the same way, hiding treesitter's code/documentation distinction.
+          hl["@lsp.type.comment.lua"] = {}
         end,
       }
 
